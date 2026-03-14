@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datos de Pago — Torre Natalie XX</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f4f4f0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .wrap { width: 100%; max-width: 460px; }
+  .building {
+    text-align: center;
+    margin-bottom: 1.25rem;
+  }
+  .building-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    letter-spacing: -0.3px;
+  }
+  .building-sub {
+    font-size: 13px;
+    color: #888;
+    margin-top: 3px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e8e8e4;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .card-header {
+    background: #f9f8f5;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e8e8e4;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bank-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #e8f0fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .bank-icon svg { width: 20px; height: 20px; }
+  .bank-name { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+  .bank-sub { font-size: 12px; color: #888; margin-top: 2px; }
+  .account-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 1.25rem;
+    border-bottom: 1px solid #f0f0ec;
+  }
+  .field-label { font-size: 11px; color: #999; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .field-value { font-size: 20px; font-weight: 600; color: #1a1a1a; letter-spacing: 1px; }
+  .copy-btn {
+    font-size: 12px;
+    font-weight: 500;
+    color: #1a73e8;
+    background: #e8f0fe;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .copy-btn:active { background: #c5d9f7; }
+  .copy-btn.copied { background: #e6f4ea; color: #137333; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 1.25rem 6px;
+    background: #f9f8f5;
+    border-top: 1px solid #f0f0ec;
+  }
+  .person-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 1.25rem;
+    border-bottom: 1px solid #f0f0ec;
+    gap: 10px;
+  }
+  .person-row:last-of-type { border-bottom: none; }
+  .person { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e8f0fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a73e8;
+    flex-shrink: 0;
+  }
+  .person-name { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+  .person-cedula { font-size: 12px; color: #888; margin-top: 2px; }
+  .footer {
+    background: #f9f8f5;
+    border-top: 1px solid #e8e8e4;
+    padding: 12px 1.25rem;
+    text-align: center;
+  }
+  .footer-text { font-size: 12px; color: #888; line-height: 1.5; }
+  .footer-text strong { color: #555; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="building">
+    <div class="building-name">Torre Natalie XX</div>
+    <div class="building-sub">Información de pago para residentes</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="bank-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="10" width="18" height="11" rx="2"/>
+          <path d="M3 10l9-7 9 7"/>
+          <line x1="12" y1="10" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <div>
+        <div class="bank-name">Banco Popular Dominicano</div>
+        <div class="bank-sub">Cuenta de administración</div>
+      </div>
+    </div>
+
+    <div class="account-row">
+      <div>
+        <div class="field-label">Número de cuenta</div>
+        <div class="field-value">855023123</div>
+      </div>
+      <button class="copy-btn" onclick="copyText('855023123', this)">Copiar</button>
+    </div>
+
+    <div class="section-label">Titulares autorizadas</div>
+
+    <div class="person-row">
+      <div class="person">
+        <div class="avatar">EM</div>
+        <div>
+          <div class="person-name">Elba Marmolejos</div>
+          <div class="person-cedula">Cédula: 001-0114756-9</div>
+        </div>
+      </div>
+      <button class="copy-btn" onclick="copyText('00101147569', this)">Copiar</button>
+    </div>
+
+    <div class="person-row">
+      <div class="person">
+        <div class="avatar">LL</div>
+        <div>
+          <div class="person-name">Lani De León Perdomo</div>
+          <div class="person-cedula">Cédula: 001-1915735-2</div>
+        </div>
+      </div>
+      <button class="copy-btn" onclick="copyText('00119157352', this)">Copiar</button>
+    </div>
+
+    <div class="footer">
+      <div class="footer-text">
+        Luego de realizar la transferencia,<br>
+        <strong>envía el comprobante al administrador</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    const original = btn.textContent;
+    btn.textContent = '✓ Copiado';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓ Copiado';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
